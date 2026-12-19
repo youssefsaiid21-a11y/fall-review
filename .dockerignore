@@ -1,0 +1,8 @@
+**
+!vision.py
+!main.py
+!detector.py
+!requirements.txt
+!models/
+models/*
+!models/pose.onnx

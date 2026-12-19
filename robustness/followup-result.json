@@ -1,0 +1,401 @@
+{
+  "scope": [
+    "Cameras follow input order. Analysis timestamps alone give no pose or scene visibility guarantee.",
+    "Blind fractions use uniform window starts over the full trace, including both edges. Null means the window cannot fit.",
+    "Illustrative replay of previously seen URFD clips. Repeated offsets are dependent and cannot estimate real-world accuracy.",
+    "Clip starts use evenly spaced bin centers between first analysis and last feasible start. Clips too long for this span are skipped.",
+    "Only samples strictly inside bounded inter-analysis gaps above 900 ms are removed. Edge gaps and jitter are excluded from replay.",
+    "Any clip flag counts. Affected means one or more samples removed, including fully blind trials. Clean flags count the same placements without gaps."
+  ],
+  "offsets_per_clip": 60,
+  "inference": {
+    "model_sha256": "a9ae78d565cdbe16aab6efbec4a95962de5d2f3916a47f41be89c0f0de9ab3ef",
+    "input_wh": [
+      384,
+      224
+    ],
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "pose_threads": 1,
+    "rate_hz": 6,
+    "crop": "right half RGB",
+    "vision_sha256": "c5c3bb36ef2c768a9c084907b630d508da479946b3bcefb8e583a9e8c0760516",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0",
+    "dataset_sha256": "cf10fc924e308fdca306e822a2163c6d1eaa4cffda55fa29404ff159c5a47247"
+  },
+  "detector_sha256": "44a87c4cb86252843db4413616bde1b29f6d846f90a7d01153602d44196cd3f3",
+  "live_worker_sha256": "bb2f2dd272297d13c7410695e7649eccd1612b98b5d4c3479c3980cb8d219422",
+  "cameras": [
+    {
+      "camera": 1,
+      "duration_ms": 300000,
+      "analyses": 1532,
+      "analysis_hz": 5.1066666666666665,
+      "leading_ms": 98,
+      "trailing_ms": 528,
+      "longest_blind_ms": 5496,
+      "longest_inter_analysis_ms": 5496,
+      "blind_fraction_1s": 0.061602006688963214,
+      "blind_fraction_3s": 0.028346801346801346,
+      "outages_ms": [
+        [
+          45731,
+          51227
+        ],
+        [
+          100685,
+          106047
+        ],
+        [
+          155688,
+          160890
+        ],
+        [
+          210718,
+          214629
+        ],
+        [
+          265658,
+          269106
+        ]
+      ],
+      "splits": {
+        "development": {
+          "fall": {
+            "runs": 900,
+            "flagged": 769,
+            "affected": 117,
+            "affected_flagged": 40,
+            "clean_flagged": 840,
+            "lost_flags": 71,
+            "new_flags": 0,
+            "no_frames": 28,
+            "no_pose": 30,
+            "skipped_clips": 0
+          },
+          "adl": {
+            "runs": 1200,
+            "flagged": 109,
+            "affected": 241,
+            "affected_flagged": 14,
+            "clean_flagged": 120,
+            "lost_flags": 11,
+            "new_flags": 0,
+            "no_frames": 8,
+            "no_pose": 9,
+            "skipped_clips": 0
+          }
+        },
+        "held-out": {
+          "fall": {
+            "runs": 900,
+            "flagged": 716,
+            "affected": 92,
+            "affected_flagged": 14,
+            "clean_flagged": 780,
+            "lost_flags": 64,
+            "new_flags": 0,
+            "no_frames": 45,
+            "no_pose": 45,
+            "skipped_clips": 0
+          },
+          "adl": {
+            "runs": 1200,
+            "flagged": 0,
+            "affected": 246,
+            "affected_flagged": 0,
+            "clean_flagged": 0,
+            "lost_flags": 0,
+            "new_flags": 0,
+            "no_frames": 10,
+            "no_pose": 11,
+            "skipped_clips": 0
+          }
+        }
+      }
+    },
+    {
+      "camera": 2,
+      "duration_ms": 300000,
+      "analyses": 1576,
+      "analysis_hz": 5.253333333333333,
+      "leading_ms": 129,
+      "trailing_ms": 211,
+      "longest_blind_ms": 5627,
+      "longest_inter_analysis_ms": 5627,
+      "blind_fraction_1s": 0.07519732441471572,
+      "blind_fraction_3s": 0.03838047138047138,
+      "outages_ms": [
+        [
+          4467,
+          10094
+        ],
+        [
+          59540,
+          61625
+        ],
+        [
+          114428,
+          119475
+        ],
+        [
+          169384,
+          174621
+        ],
+        [
+          224555,
+          229543
+        ],
+        [
+          279494,
+          284994
+        ]
+      ],
+      "splits": {
+        "development": {
+          "fall": {
+            "runs": 900,
+            "flagged": 756,
+            "affected": 142,
+            "affected_flagged": 50,
+            "clean_flagged": 840,
+            "lost_flags": 84,
+            "new_flags": 0,
+            "no_frames": 37,
+            "no_pose": 42,
+            "skipped_clips": 0
+          },
+          "adl": {
+            "runs": 1200,
+            "flagged": 105,
+            "affected": 285,
+            "affected_flagged": 15,
+            "clean_flagged": 120,
+            "lost_flags": 15,
+            "new_flags": 0,
+            "no_frames": 8,
+            "no_pose": 10,
+            "skipped_clips": 0
+          }
+        },
+        "held-out": {
+          "fall": {
+            "runs": 900,
+            "flagged": 711,
+            "affected": 108,
+            "affected_flagged": 22,
+            "clean_flagged": 780,
+            "lost_flags": 69,
+            "new_flags": 0,
+            "no_frames": 56,
+            "no_pose": 57,
+            "skipped_clips": 0
+          },
+          "adl": {
+            "runs": 1200,
+            "flagged": 0,
+            "affected": 291,
+            "affected_flagged": 0,
+            "clean_flagged": 0,
+            "lost_flags": 0,
+            "new_flags": 0,
+            "no_frames": 13,
+            "no_pose": 14,
+            "skipped_clips": 0
+          }
+        }
+      }
+    },
+    {
+      "camera": 3,
+      "duration_ms": 300000,
+      "analyses": 1507,
+      "analysis_hz": 5.023333333333333,
+      "leading_ms": 88,
+      "trailing_ms": 240,
+      "longest_blind_ms": 8182,
+      "longest_inter_analysis_ms": 8182,
+      "blind_fraction_1s": 0.12144147157190635,
+      "blind_fraction_3s": 0.06838720538720539,
+      "outages_ms": [
+        [
+          18218,
+          23712
+        ],
+        [
+          73241,
+          78504
+        ],
+        [
+          128186,
+          133480
+        ],
+        [
+          183208,
+          188168
+        ],
+        [
+          190836,
+          199018
+        ],
+        [
+          199018,
+          203514
+        ],
+        [
+          238234,
+          243471
+        ],
+        [
+          293178,
+          298563
+        ]
+      ],
+      "splits": {
+        "development": {
+          "fall": {
+            "runs": 900,
+            "flagged": 692,
+            "affected": 208,
+            "affected_flagged": 47,
+            "clean_flagged": 840,
+            "lost_flags": 148,
+            "new_flags": 0,
+            "no_frames": 49,
+            "no_pose": 57,
+            "skipped_clips": 0
+          },
+          "adl": {
+            "runs": 1200,
+            "flagged": 100,
+            "affected": 342,
+            "affected_flagged": 16,
+            "clean_flagged": 120,
+            "lost_flags": 20,
+            "new_flags": 0,
+            "no_frames": 29,
+            "no_pose": 33,
+            "skipped_clips": 0
+          }
+        },
+        "held-out": {
+          "fall": {
+            "runs": 900,
+            "flagged": 634,
+            "affected": 189,
+            "affected_flagged": 17,
+            "clean_flagged": 780,
+            "lost_flags": 146,
+            "new_flags": 0,
+            "no_frames": 75,
+            "no_pose": 79,
+            "skipped_clips": 0
+          },
+          "adl": {
+            "runs": 1200,
+            "flagged": 0,
+            "affected": 356,
+            "affected_flagged": 0,
+            "clean_flagged": 0,
+            "lost_flags": 0,
+            "new_flags": 0,
+            "no_frames": 27,
+            "no_pose": 35,
+            "skipped_clips": 0
+          }
+        }
+      }
+    },
+    {
+      "camera": 4,
+      "duration_ms": 300000,
+      "analyses": 1657,
+      "analysis_hz": 5.523333333333333,
+      "leading_ms": 47,
+      "trailing_ms": 351,
+      "longest_blind_ms": 3804,
+      "longest_inter_analysis_ms": 3804,
+      "blind_fraction_1s": 0.03514715719063545,
+      "blind_fraction_3s": 0.003905723905723906,
+      "outages_ms": [
+        [
+          32053,
+          35063
+        ],
+        [
+          86898,
+          90702
+        ],
+        [
+          141901,
+          145043
+        ],
+        [
+          196910,
+          199259
+        ],
+        [
+          251941,
+          255145
+        ]
+      ],
+      "splits": {
+        "development": {
+          "fall": {
+            "runs": 900,
+            "flagged": 781,
+            "affected": 104,
+            "affected_flagged": 39,
+            "clean_flagged": 840,
+            "lost_flags": 59,
+            "new_flags": 0,
+            "no_frames": 6,
+            "no_pose": 8,
+            "skipped_clips": 0
+          },
+          "adl": {
+            "runs": 1200,
+            "flagged": 110,
+            "affected": 213,
+            "affected_flagged": 14,
+            "clean_flagged": 120,
+            "lost_flags": 10,
+            "new_flags": 0,
+            "no_frames": 0,
+            "no_pose": 0,
+            "skipped_clips": 0
+          }
+        },
+        "held-out": {
+          "fall": {
+            "runs": 900,
+            "flagged": 724,
+            "affected": 82,
+            "affected_flagged": 14,
+            "clean_flagged": 780,
+            "lost_flags": 56,
+            "new_flags": 0,
+            "no_frames": 9,
+            "no_pose": 9,
+            "skipped_clips": 0
+          },
+          "adl": {
+            "runs": 1200,
+            "flagged": 0,
+            "affected": 221,
+            "affected_flagged": 0,
+            "clean_flagged": 0,
+            "lost_flags": 0,
+            "new_flags": 0,
+            "no_frames": 2,
+            "no_pose": 2,
+            "skipped_clips": 0
+          }
+        }
+      }
+    }
+  ],
+  "input_sha256": "9e86443041bb549ebcf29063e66332e2941b59c1b46cf04f145e1dd3b2742771"
+}

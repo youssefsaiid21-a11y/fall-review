@@ -1,0 +1,385 @@
+{
+  "model": "yolov8n-pose",
+  "status": "previously seen clips",
+  "clips": [
+    {
+      "clip": "fall-02",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 2.333,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 22,
+      "frames_with_pose": 19,
+      "last_sample_s": 3.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-04",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.667,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 20,
+      "frames_with_pose": 11,
+      "last_sample_s": 3.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-06",
+      "fall": true,
+      "events": [],
+      "frames": 20,
+      "frames_with_pose": 20,
+      "last_sample_s": 3.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-08",
+      "fall": true,
+      "events": [],
+      "frames": 19,
+      "frames_with_pose": 19,
+      "last_sample_s": 3.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-10",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 2.167,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 26,
+      "frames_with_pose": 23,
+      "last_sample_s": 4.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-12",
+      "fall": true,
+      "events": [],
+      "frames": 22,
+      "frames_with_pose": 22,
+      "last_sample_s": 3.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-14",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.667,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 13,
+      "frames_with_pose": 13,
+      "last_sample_s": 2.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-16",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.667,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 11,
+      "frames_with_pose": 11,
+      "last_sample_s": 1.66667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-18",
+      "fall": true,
+      "events": [],
+      "frames": 13,
+      "frames_with_pose": 8,
+      "last_sample_s": 2.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-20",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.833,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 22,
+      "frames_with_pose": 22,
+      "last_sample_s": 3.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-22",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.167,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 12,
+      "frames_with_pose": 9,
+      "last_sample_s": 1.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-24",
+      "fall": true,
+      "events": [],
+      "frames": 12,
+      "frames_with_pose": 9,
+      "last_sample_s": 1.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-26",
+      "fall": true,
+      "events": [],
+      "frames": 13,
+      "frames_with_pose": 7,
+      "last_sample_s": 2.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-28",
+      "fall": true,
+      "events": [],
+      "frames": 14,
+      "frames_with_pose": 10,
+      "last_sample_s": 2.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-30",
+      "fall": true,
+      "events": [],
+      "frames": 14,
+      "frames_with_pose": 10,
+      "last_sample_s": 2.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-02",
+      "fall": false,
+      "events": [],
+      "frames": 36,
+      "frames_with_pose": 29,
+      "last_sample_s": 5.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-04",
+      "fall": false,
+      "events": [],
+      "frames": 30,
+      "frames_with_pose": 30,
+      "last_sample_s": 4.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-06",
+      "fall": false,
+      "events": [],
+      "frames": 46,
+      "frames_with_pose": 43,
+      "last_sample_s": 7.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-08",
+      "fall": false,
+      "events": [],
+      "frames": 36,
+      "frames_with_pose": 34,
+      "last_sample_s": 5.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-10",
+      "fall": false,
+      "events": [],
+      "frames": 60,
+      "frames_with_pose": 59,
+      "last_sample_s": 9.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-12",
+      "fall": false,
+      "events": [],
+      "frames": 50,
+      "frames_with_pose": 47,
+      "last_sample_s": 8.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-14",
+      "fall": false,
+      "events": [],
+      "frames": 47,
+      "frames_with_pose": 43,
+      "last_sample_s": 7.66667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-16",
+      "fall": false,
+      "events": [],
+      "frames": 48,
+      "frames_with_pose": 34,
+      "last_sample_s": 7.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-18",
+      "fall": false,
+      "events": [],
+      "frames": 53,
+      "frames_with_pose": 35,
+      "last_sample_s": 8.66667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-20",
+      "fall": false,
+      "events": [],
+      "frames": 54,
+      "frames_with_pose": 37,
+      "last_sample_s": 8.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-22",
+      "fall": false,
+      "events": [],
+      "frames": 48,
+      "frames_with_pose": 25,
+      "last_sample_s": 7.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-24",
+      "fall": false,
+      "events": [],
+      "frames": 14,
+      "frames_with_pose": 14,
+      "last_sample_s": 2.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-26",
+      "fall": false,
+      "events": [],
+      "frames": 19,
+      "frames_with_pose": 19,
+      "last_sample_s": 3.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-28",
+      "fall": false,
+      "events": [],
+      "frames": 17,
+      "frames_with_pose": 17,
+      "last_sample_s": 2.66667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-30",
+      "fall": false,
+      "events": [
+        {
+          "time_s": 6.333,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 80,
+      "frames_with_pose": 42,
+      "last_sample_s": 13.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-32",
+      "fall": false,
+      "events": [],
+      "frames": 40,
+      "frames_with_pose": 32,
+      "last_sample_s": 6.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-34",
+      "fall": false,
+      "events": [],
+      "frames": 39,
+      "frames_with_pose": 29,
+      "last_sample_s": 6.33333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-36",
+      "fall": false,
+      "events": [],
+      "frames": 68,
+      "frames_with_pose": 53,
+      "last_sample_s": 11.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-38",
+      "fall": false,
+      "events": [],
+      "frames": 69,
+      "frames_with_pose": 38,
+      "last_sample_s": 11.33333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-40",
+      "fall": false,
+      "events": [],
+      "frames": 66,
+      "frames_with_pose": 42,
+      "last_sample_s": 10.83333,
+      "status": "review_only"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bed filter test</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#1c2f39,#f0f5fa));--sub:var(--muted-foreground,light-dark(#52636b,#c1c6cb));--off:color-mix(in srgb,var(--ink) 11%,transparent);--good:var(--chart-2,light-dark(#00796a,#62d6b5));--old:color-mix(in srgb,var(--ink) 52%,transparent)}
+*{box-sizing:border-box}
+body,main{margin:0;padding:0;font:14px/1.4 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+h2{font-size:17px;letter-spacing:-.3px;margin:0}
+p{margin:5px 0 0;color:color-mix(in srgb,var(--sub) 85%,var(--ink));font-size:13px}
+section{margin:14px 0;padding-top:11px;border-top:1px solid var(--border,var(--off))}
+h3{font-size:14px;font-weight:600;margin:0 0 8px}
+div{display:grid;grid-template-columns:50px 1fr 92px;gap:12px;align-items:center;margin:5px 0;font-size:13px}
+b{text-align:right;font-variant-numeric:tabular-nums;font-weight:550}
+span{display:flex;gap:3px;height:15px}
+i{display:block;flex:1;border-radius:2px;background:var(--old)}
+div:last-child i{background:var(--good)}
+section:first-of-type div:last-child i{background:var(--off)}
+@media(max-width:480px){span{gap:2px}div{grid-template-columns:40px 1fr 83px;gap:7px;font-size:12px}}
+</style>
+<main>
+<h2>Bed filter · two camera views</h2>
+<p>Each block represents one trial with simulated body positions.</p>
+<section><h3>Resting on the bed</h3>
+<div>Before<span data-n="20"></span><b>20 / 20 flagged</b></div>
+<div>After<span data-n="20"></span><b>0 / 20 flagged</b></div></section>
+<section><h3>Beside or across the bed edge</h3>
+<div>Before<span data-n="28"></span><b>28 / 28 flagged</b></div>
+<div>After<span data-n="28"></span><b>28 / 28 flagged</b></div></section>
+<p>These trials tested the marked boundaries. They bypassed the camera model and cannot establish real-world accuracy.</p>
+</main>
+<script>document.querySelectorAll('span').forEach(s=>s.innerHTML='<i></i>'.repeat(Number(s.dataset.n)))</script></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fall review · Recordings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#193330;font:14px/1.5 system-ui,sans-serif}
+main,header>div{width:min(1080px,94%);margin:auto}
+header{background:#123936;color:#fff}header>div,.row,.tools,.control{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header>div{padding:18px 0}header strong{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:-.4px}
+svg{width:30px;stroke:#8de9ce;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header a{color:#c0eadf;text-decoration:none}
+h1{font-size:clamp(23px,3vw,29px);letter-spacing:-.8px;margin:0}p{margin:5px 0;color:#536965}
+.row{margin:22px 0 16px}
+button,select,.button{font:600 13px system-ui;color:inherit;background:white;border:1px solid #cedad7;border-radius:9px;cursor:pointer;padding:9px 12px}
+button:hover,.button:hover{border-color:#13836d}button:disabled{opacity:.55;cursor:default}
+.primary{background:#136758;border-color:#136758;color:white;padding:11px 17px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);align-items:start;gap:18px}
+.panel,aside{background:#fff;border:1px solid #dce5e1;box-shadow:0 4px 12px #12393606;border-radius:16px;overflow:hidden}
+aside{padding:18px}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.3px}
+.tools{padding:12px 16px;font-size:13px}
+#stage{background:#0c1d1c;position:relative;display:grid;place-items:center;min-height:120px}
+canvas{width:100%;max-height:460px;object-fit:contain;display:block}
+#badge{position:absolute;top:12px;left:12px;background:#102221dc;color:white;padding:5px 10px;border-radius:6px;font:600 12px system-ui}
+.control{padding:13px;flex-wrap:nowrap;gap:10px}#timeline{flex:1;min-width:48px;width:10px;accent-color:#126f60}input{accent-color:#0d7c67;vertical-align:middle}
+#stamp{font:12px ui-monospace,monospace;white-space:nowrap}#play{min-width:70px}
+.clip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:5px;border-color:transparent;padding:10px}
+.clip[aria-pressed=true]{background:#e6f5ef;border-color:#b6e2d5;color:#0c5f52}
+.number{font:12px ui-monospace,monospace;color:#588078}
+small{display:block;font:400 12px/1.55 system-ui;color:#637773}
+aside hr{border:0;border-top:1px solid #e4eae7;margin:16px 0}
+#result{padding:14px 17px;border-top:1px solid #e6ecea;background:#f6fcfa}
+#events button{margin:4px 4px 5px 0;background:#fff5dc;color:#764b11;border-color:#efdaa3}
+#events button.miss{color:#922c1e;background:#ffefea;border-color:#f0b5a6}
+#note{font-size:13px}footer{color:#657873;font-size:12px;margin:18px 0 22px}footer a{color:#296b5d}
+#error{color:#91391e}label{cursor:pointer}#load{font-weight:500;color:#176757}
+@media(max-width:750px){.grid{grid-template-columns:1fr}aside{padding:14px}.row{margin-top:16px}.clip{padding:8px}#stamp{font-size:11px}#stage canvas{max-height:355px}}
+</style>
+<header><div><strong><svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8"/><path d="M6 17h5l4-9 4 16 3-7h4"/></svg>Fall review</strong><a href="/calibrate.html" target="_blank" rel="noopener">Map a room ↗</a></div></header>
+<main>
+<div class="row"><div><h1>Review a recording</h1><p>Local prototype · No live cameras or alerts connected</p></div><button id="choose" class="primary">Analyze an MP4</button><input hidden id="file" type="file" accept="video/mp4,.mp4"></div>
+<p id="load" role="status"></p><p id="error" role="alert"></p>
+<div class="grid">
+<div class="panel">
+<div class="tools"><strong id="title">Loading recording…</strong><label><input type="checkbox" checked id="pose"> Show pose</label></div>
+<div id="stage"><canvas id="screen" width="640" height="480"></canvas><span id="badge">Sample</span></div>
+<div class="control"><button id="play">Play</button><input id="timeline" type="range" value="0" min="0" max="1" aria-label="Recording position"><span id="stamp">0.0 s</span><select id="speed" aria-label="Playback speed"><option value=".5">½×</option><option value="1" selected>1×</option></select></div>
+<div id="result"><strong>Review flags</strong><div id="events"></div><p id="note"></p></div>
+</div>
+<aside>
+<h2>Sample recordings</h2><div id="clips"></div>
+<hr><label><input type="checkbox" id="extended"> <b>Include slower descents</b></label>
+<p><small>Experimental rule added after reviewing missed falls. Try it on sample 02.</small></p>
+<hr><h2>Your recording</h2>
+<small>Use a single, fixed camera view. Choose a trusted MP4 up to 60 seconds and 64 MB, at least 6 fps. Processing runs on this Mac. Use footage with permission.</small>
+<p><small>This viewer uses no room map. A bed or sofa can look like the floor.</small></p>
+</aside>
+</div>
+<footer>Research footage from the <a href="https://fenix.ur.edu.pl/mkepski/ds/uf.html" target="_blank" rel="noreferrer">UR Fall Detection Dataset</a> · B. Kwolek &amp; M. Kepski (2014) · CC BY-NC-SA 4.0 · Color view sampled at 6 fps with pose overlay. A missing flag does not establish safety.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const examples=[
+ ['fall-02','Rapid fall','Staged fall · 3.7 s'],
+ ['fall-04','Slower descent','Staged fall · 3.2 s'],
+ ['adl-02','Everyday movement','Daily activity · 6.0 s'],
+ ['fall-18','Tracking lost','Staged fall · 2.2 s'],
+ ['fall-30','Missed fall','Staged fall · 2.3 s']
+]
+const labels={rapid_descent:'Rapid descent',sustained_descent:'Slower descent',persistent_low_pose:'Persistent low pose',lost_after_descent:'Lost after descent'}
+const descriptions={rapid_descent:'Shoulders and hips dropped quickly and posture changed.',sustained_descent:'The body remained low and wide after descending from an upright pose.',persistent_low_pose:'The person appeared horizontal for about eight seconds. Check for a bed or sofa.',lost_after_descent:'The detector lost the pose after a rapid drop. Floor contact is uncertain.'}
+let data,index=0,images=[],timer,active,busy=false
+const canvas=$('screen'), ctx=canvas.getContext('2d')
+const edges=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]]
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function draw(i){
+ if(!data)return
+ index=Math.min(data.frames.length-1,Math.max(0,i))
+ const f=data.frames[index],img=images[index]
+ canvas.width=img.naturalWidth*2;canvas.height=img.naturalHeight*2
+ ctx.drawImage(img,0,0,canvas.width,canvas.height)
+ if($('pose').checked){
+  ctx.scale(canvas.width/f.size[0],canvas.height/f.size[1]);ctx.lineWidth=f.size[0]/180
+  ctx.strokeStyle='#53ffd1';ctx.fillStyle='#ffffcf';ctx.shadowColor='#0d3730';ctx.shadowBlur=3
+  for(const p of f.people){
+   if(p.score<.35)continue
+   const k=p.joints
+   for(const [a,b] of edges){if(k[a][2]<.35||k[b][2]<.35)continue;ctx.beginPath();ctx.moveTo(...k[a].slice(0,2));ctx.lineTo(...k[b].slice(0,2));ctx.stroke()}
+   for(const [x,y,q] of k.slice(5)){if(q<.35)continue;ctx.beginPath();ctx.arc(x,y,f.size[0]/125,0,Math.PI*2);ctx.fill()}
+  }
+ }
+ $('timeline').value=index;$('stamp').textContent=f.t.toFixed(2)+' / '+data.frames.at(-1).t.toFixed(2)+' s'
+}
+function play(){if(!data)return;if(timer){stop();return}if(index===images.length-1)draw(0)
+ $('play').textContent='Pause';timer=setInterval(()=>{if(index>=images.length-1)stop();else draw(index+1)},1000/(6*Number($('speed').value)))}
+function results(){
+ if(!data)return
+ const report=data[$('extended').checked?'extended':'baseline'], events=report.events
+ $('events').replaceChildren()
+ for(const e of events){
+  const b=document.createElement('button');b.textContent=labels[e.reason]+' · '+e.time_s.toFixed(2)+' s ↗'
+  b.onclick=()=>{stop();draw(Math.round(e.time_s*6));$('note').textContent=descriptions[e.reason]}
+  $('events').append(b)
+ }
+ $('note').textContent=events.length?descriptions[events[0].reason]:active.startsWith('fall-')?'Missed fall. This clip contains a staged fall, but the selected rules raised no flag.':report.frames_with_pose?'No review flags. Check the full recording for missed events.':'No usable pose detected. This recording could not be assessed.'
+}
+async function openClip(name,file){
+ if(busy)return
+ busy=true;stop();$('load').textContent=file?'Analyzing on this Mac… This can take a few minutes.':'Loading sample…';$('error').textContent=''
+ document.querySelectorAll('button,select,input').forEach(n=>n.disabled=true)
+ try{
+  const res=await (file?fetch('/review',{method:'POST',headers:{'X-Review':'clip'},body:file}):fetch('/sample/'+name))
+  const d=await res.json();if(!res.ok)throw Error(d.error)
+  const imgs=await Promise.all(d.images.map(async src=>{const img=new Image();img.src='data:image/jpeg;base64,'+src;await img.decode();return img}))
+  delete d.images;data=d;images=imgs;active=name
+  $('title').textContent=file?'Your recording':examples.find(a=>a[0]===name)[1]
+  $('badge').textContent=file?'Local MP4':name.toUpperCase()+'  /  URFD'
+  for(const b of $('clips').children)b.setAttribute('aria-pressed',b.dataset.name===name)
+  $('timeline').max=images.length-1;results();draw(0)
+ }catch(e){$('error').textContent=e.message}
+ finally{busy=false;$('load').textContent='';document.querySelectorAll('button,select,input').forEach(n=>n.disabled=false)}
+}
+examples.forEach(([name,title,sub],i)=>{
+ const b=document.createElement('button');b.dataset.name=name;b.className='clip'
+ b.innerHTML='<span class="number">0'+(i+1)+'</span><span>'+title+'<small>'+sub+'</small></span>'
+ b.onclick=()=>openClip(name);$('clips').append(b)
+})
+$('play').onclick=play;$('timeline').oninput=e=>{stop();draw(+e.target.value)}
+$('speed').onchange=()=>{if(timer){stop();play()}};$('pose').onchange=()=>draw(index)
+$('extended').onchange=results;$('choose').onclick=()=>$('file').click()
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value='';if(f.size>64*1024**2){$('error').textContent='Choose a clip under 64 MB.';return}openClip('private',f)}
+openClip('fall-02')
+</script></html>

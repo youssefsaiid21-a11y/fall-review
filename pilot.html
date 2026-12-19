@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123936"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>Fall review · Pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#193330;font:16px/1.5 system-ui,sans-serif}
+header{background:#123936;color:white;padding:22px 5%;font-size:20px;font-weight:650}small{font-size:13px}
+main{max-width:700px;margin:auto;padding:10px 4% 40px}
+section{background:white;border:1px solid #d9e5df;border-radius:16px;margin:16px 0;padding:20px}
+h2{font-size:19px;margin:0 0 6px}p{margin:6px 0 12px;color:#45615b}button,input{font:inherit;border:1px solid #b7d3ca;border-radius:9px;padding:11px;margin:4px 4px 4px 0}
+input[type=password],input[type=text]{width:100%}button{background:#126b57;color:white;border:0;cursor:pointer}button.secondary{background:#e5f3ef;color:#125643}
+button:disabled{opacity:.45}label{display:block;margin:12px 0}#notice{font-weight:600;color:#944519;overflow-wrap:anywhere}
+a{color:#126b57;font-weight:650}.camera{padding:12px 0;border-top:1px solid #d9e5df}.camera label{margin:0 0 6px}.camera input[type=file]{display:block;max-width:100%;font-size:14px}.camera small{display:block;color:#405d54}article{margin-top:12px;padding:10px 0;border-top:1px solid #cadbd4;overflow-wrap:anywhere}
+</style>
+<header>Fall review · Private pilot</header>
+<main>
+<p>Experimental monitoring can miss falls. Keep your usual care plan in place.</p>
+<p role="status" id="notice"></p>
+<section id="login"><h2>Owner sign-in</h2><p>Use the private pilot key. Never enter your Amazon or Ring password here.</p>
+<form id="sign"><input id="key" type="password" autocomplete="current-password" aria-label="Pilot owner key" required><button>Sign in</button></form></section>
+<div id="dashboard" hidden>
+<section aria-label="Monitoring status">
+<h2>Camera coverage</h2>
+<p id="coverage" role="status">Checking recent analyses…</p>
+<p id="recovery"></p>
+<div id="issues"></div>
+<small>A recent frame confirms processing only. Stream gaps and poor visibility can hide a fall.</small>
+</section>
+<section id="claim" hidden><h2>Confirm Ring access</h2><p>Complete the connection you just approved in Ring.</p><button id="link">Link my Ring account</button></section>
+<section id="family" hidden><h2>Family calls</h2><p id="familyState" role="status"></p>
+<p>When calls are enabled, a rapid drop or loss of tracking after a drop sends you a Telegram notification and calls Contact 1 in Egypt and Contact 2 in Canada together. Each hears “Possible fall detected. Check the cameras now.” No keypad response is needed. The phones may ring a few seconds apart.</p>
+<p>Answering one call won’t stop the other. A completed call can mean voicemail picked up. Tests never call family members.</p></section>
+<section id="tg" hidden><h2>Telegram</h2><p id="tgStatus" role="status"></p>
+<p>Open your bot chat and send <b>/tone</b> to get the sound or <b>/test</b> for a single test. A prolonged low posture sends one advisory. Repeated posture flags from that camera are grouped until five minutes pass without one. A sudden drop or losing sight after a drop takes priority. A successful Telegram alert does not repeat on a timer. Tap <b>I’m checking</b> to acknowledge it. A new urgent detection can alert again after one minute or immediately after acknowledgment.</p></section>
+<section><h2>iPhone web notifications</h2><p id="paired"></p><p>In Safari, use Share → Add to Home Screen. Open the saved app, sign in and enable notifications. Only one phone can be paired.</p>
+<button id="pair">Enable notifications</button><button id="test">Send test</button><button id="unpair" class="secondary">Unpair</button><p id="delivery"></p></section>
+<section><h2>Camera access</h2><p id="linked"></p><button id="refresh">List cameras</button>
+<p>Start only with permission from everyone recorded. Video is processed in memory. Each camera can use its own room map.</p>
+<details><summary>Set up a room map</summary>
+<p><a href="/calibrate.html" target="_blank" rel="noopener">Draw a room map</a> on a full, uncropped still from the camera. The photo stays in your browser. Save the file, then choose it under the matching camera while stopped. Only area coordinates are sent.</p>
+<p>A furniture-only map filters prolonged lying when the shoulders and hips both fall inside the same marked surface. The rest of the view stays eligible. A fast drop can still raise an alert anywhere. Check the map after moving a camera.</p></details>
+<p>Select up to <span id="cameraLimit"></span> cameras. Starting a new selection stops any cameras left unchecked.</p>
+<div id="cameras"></div>
+<button id="start" disabled>Start selected cameras</button><button class="secondary" id="stop">Stop all</button>
+<p id="rate" hidden>Target is 6 analyses per second per camera. Skipped frames and stream gaps can hide falls.</p><div id="feeds"></div></section>
+<section><h2>Alert settings</h2><p>Checked events go to the configured Telegram account and any paired web browser. Unchecked events only appear in the review list. Alert text may be visible on the lock screen.</p>
+<form id="rules"><div id="choices"></div><button id="saveRules" disabled>Save alert settings</button></form></section>
+<section><h2>Recent review flags</h2><div id="events">No flags yet.</div></section>
+</div>
+</main><script src="/pilot.js"></script></html>

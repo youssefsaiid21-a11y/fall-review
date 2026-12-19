@@ -1,0 +1,208 @@
+{
+  "scope": [
+    "Ideal visible horizontal landmarks at every analysis. No upright history, room calibration, motion cues or delivery.",
+    "Same overlapping 30-second windows as posture.py. Each starts fresh. Count first flags by 10 and 15 seconds inclusive and strictly before 30 seconds.",
+    "The low timer starts at first observation and restarts after gaps above 0.51 seconds. Every 8-second result is checked against the unmodified Feed.",
+    "Benign examples are low on [0, duration) at 6 Hz starting at zero and upright from the exact endpoint. Durations in seconds are 6, 8, 10, 12 and 15.",
+    "These deterministic examples measure timing sensitivity only. They cannot estimate real event detection or false alert rates."
+  ],
+  "input_sha256": "9e86443041bb549ebcf29063e66332e2941b59c1b46cf04f145e1dd3b2742771",
+  "detector_sha256": "44a87c4cb86252843db4413616bde1b29f6d846f90a7d01153602d44196cd3f3",
+  "live_worker_sha256": "bb2f2dd272297d13c7410695e7649eccd1612b98b5d4c3479c3980cb8d219422",
+  "results": [
+    {
+      "dwell_s": 6,
+      "totals": {
+        "starts": 240,
+        "by_10s": 208,
+        "by_15s": 230,
+        "within_30s": 239
+      },
+      "cameras": [
+        {
+          "starts": 60,
+          "by_10s": 52,
+          "by_15s": 57,
+          "within_30s": 60
+        },
+        {
+          "starts": 60,
+          "by_10s": 52,
+          "by_15s": 58,
+          "within_30s": 60
+        },
+        {
+          "starts": 60,
+          "by_10s": 49,
+          "by_15s": 55,
+          "within_30s": 59
+        },
+        {
+          "starts": 60,
+          "by_10s": 55,
+          "by_15s": 60,
+          "within_30s": 60
+        }
+      ],
+      "benign_low_durations_flagged_s": [
+        8,
+        10,
+        12,
+        15
+      ]
+    },
+    {
+      "dwell_s": 8,
+      "totals": {
+        "starts": 240,
+        "by_10s": 190,
+        "by_15s": 212,
+        "within_30s": 239
+      },
+      "cameras": [
+        {
+          "starts": 60,
+          "by_10s": 49,
+          "by_15s": 54,
+          "within_30s": 60
+        },
+        {
+          "starts": 60,
+          "by_10s": 48,
+          "by_15s": 55,
+          "within_30s": 60
+        },
+        {
+          "starts": 60,
+          "by_10s": 43,
+          "by_15s": 48,
+          "within_30s": 59
+        },
+        {
+          "starts": 60,
+          "by_10s": 50,
+          "by_15s": 55,
+          "within_30s": 60
+        }
+      ],
+      "benign_low_durations_flagged_s": [
+        10,
+        12,
+        15
+      ]
+    },
+    {
+      "dwell_s": 10,
+      "totals": {
+        "starts": 240,
+        "by_10s": 0,
+        "by_15s": 193,
+        "within_30s": 237
+      },
+      "cameras": [
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 49,
+          "within_30s": 60
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 48,
+          "within_30s": 60
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 45,
+          "within_30s": 57
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 51,
+          "within_30s": 60
+        }
+      ],
+      "benign_low_durations_flagged_s": [
+        12,
+        15
+      ]
+    },
+    {
+      "dwell_s": 12,
+      "totals": {
+        "starts": 240,
+        "by_10s": 0,
+        "by_15s": 174,
+        "within_30s": 237
+      },
+      "cameras": [
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 44,
+          "within_30s": 60
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 44,
+          "within_30s": 60
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 40,
+          "within_30s": 57
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 46,
+          "within_30s": 60
+        }
+      ],
+      "benign_low_durations_flagged_s": [
+        15
+      ]
+    },
+    {
+      "dwell_s": 15,
+      "totals": {
+        "starts": 240,
+        "by_10s": 0,
+        "by_15s": 0,
+        "within_30s": 220
+      },
+      "cameras": [
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 0,
+          "within_30s": 56
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 0,
+          "within_30s": 56
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 0,
+          "within_30s": 51
+        },
+        {
+          "starts": 60,
+          "by_10s": 0,
+          "by_15s": 0,
+          "within_30s": 57
+        }
+      ],
+      "benign_low_durations_flagged_s": []
+    }
+  ]
+}

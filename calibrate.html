@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Camera setup · Fall review</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#162d3a; font:15px/1.5 system-ui,sans-serif; background:#f5f7f8 }
+main { width:min(980px,96%); margin:32px auto }
+header, nav,footer {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px}
+h1 {font-size:25px; margin:0; letter-spacing:-.8px}
+p {margin:6px 0 16px; color:#536670}
+button,select,.file {font:600 14px system-ui; color:inherit; cursor:pointer; border-radius:8px; border:1px solid #ccd6dd; background:white; padding:10px 12px}
+button:disabled {opacity:.5;cursor:default}
+.primary {background:#14584f; color:white;border-color:#14584f}
+.file:focus-within,button:focus-visible,select:focus-visible {outline:3px solid #6cc4ed}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+section {border-radius:12px; padding:16px; background:white; border:1px solid #dce5ea}
+nav>div {display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.stage {position:relative;overflow:hidden; border-radius:7px; margin:16px 0; background:#142d37; display:grid;place-items:center}
+canvas {display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+#intro {position:absolute;color:#e2edf0;font-weight:500;text-align:center;padding:15px;pointer-events:none}
+#status {font-size:14px}
+aside{display:flex;gap:24px;margin:14px 0;flex-wrap:wrap;font-size:14px}
+aside b:before {content:'';display:inline-block;width:11px;height:11px;margin-right:7px;background:#048872;border-radius:3px}
+aside b+b:before {background:#d18a15}
+</style>
+<main>
+<header><h1>Map one camera view</h1><label class="file">Choose room photo<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label></header>
+<p>Use a still frame from the fixed camera, ideally with the room empty. The photo stays in this browser.</p>
+<section>
+<nav>
+<div><select aria-label="Surface" id="mode"><option value="floor">Visible floor</option><option value="support">Bed or sofa surface</option></select><button id="finish">Finish area</button></div>
+<div><button id="undo">Undo</button><button id="reset">Clear areas</button></div>
+</nav>
+<div class="stage"><canvas id="map" width="900" height="360" aria-label="Select each corner of an area on the image"></canvas><div id="intro">Choose a photo to start</div></div>
+<footer><span id="status" role="status"></span><button class="primary" id="save">Save room.json</button></footer>
+</section>
+<aside><b>Visible floor</b><b>Bed or sofa surface</b></aside>
+<p>To mask only resting on furniture, outline the bed or sofa and leave the floor blank. The rest of the image stays eligible for checks. Click the corners in order, then finish each area. Include the floor just beside the bed and chair. Mark only the surfaces that support a resting person. Keep edges separate and avoid crossing lines. Use a separate map for each room and remap if the camera moves.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), canvas=el('map'), ctx=canvas.getContext('2d')
+let photo=null, zones=[], draft=[]
+function paint(){
+ ctx.clearRect(0,0,canvas.width,canvas.height)
+ if(photo)ctx.drawImage(photo,0,0,canvas.width,canvas.height)
+ const unit=canvas.width/700
+ for(const {mode,points} of [...zones,{mode:el('mode').value,points:draft}]){
+   if(!points.length)continue
+   const c=mode==='floor'?'#29f2c0':'#ffc658'
+   ctx.beginPath()
+   for(const [x,y] of points)ctx.lineTo(x*canvas.width,y*canvas.height)
+   if(points!==draft)ctx.closePath()
+   ctx.fillStyle=c+'47';ctx.strokeStyle=c;ctx.lineWidth=unit*2;ctx.fill();ctx.stroke()
+   for(const [x,y] of points){
+     ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,3*unit,0,Math.PI*2)
+     ctx.fillStyle=c;ctx.fill()
+   }
+ }
+ el('intro').hidden=!!photo
+ el('mode').disabled=!!draft.length
+ el('save').disabled=!zones.length||!!draft.length
+ el('finish').disabled=draft.length<3
+ el('reset').disabled=el('undo').disabled=!draft.length&&!zones.length
+ el('status').textContent=photo?zones.length+' areas saved in this view · '+draft.length+' corners selected':'Waiting for a still frame'
+}
+el('photo').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ const next=new Image(),url=URL.createObjectURL(file)
+ try{next.src=url;await next.decode();photo=next;canvas.width=photo.naturalWidth;canvas.height=photo.naturalHeight
+ zones=[];draft=[];paint()}catch{el('status').textContent='Unable to open that image.'}finally{URL.revokeObjectURL(url)}
+}
+canvas.onclick=e=>{
+ if(!photo)return
+ const rect=canvas.getBoundingClientRect()
+ draft.push([+((e.clientX-rect.left)/rect.width).toFixed(5),+((e.clientY-rect.top)/rect.height).toFixed(5)])
+ paint()
+}
+el('finish').onclick=()=>{
+ const area=draft.reduce((v,[x,y],i)=>{const [a,b]=draft[(i+1)%draft.length];return v+x*b-a*y},0)
+ if(Math.abs(area)<1e-7){el('status').textContent='Select a wider area with uncrossed edges.';return}
+ zones.push({mode:el('mode').value,points:draft});draft=[];paint()
+}
+el('undo').onclick=()=>{
+ if(draft.length)draft.pop()
+ else if(zones.length){const z=zones.pop();draft=z.points;el('mode').value=z.mode}
+ paint()
+}
+el('reset').onclick=()=>{zones=[];draft=[];paint()}
+el('save').onclick=()=>{
+ const data={floor:[],support:[]};for(const z of zones)data[z.mode].push(z.points)
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.download='room.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+paint()
+</script>
+</html>

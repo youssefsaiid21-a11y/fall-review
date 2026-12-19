@@ -1,0 +1,22 @@
+{
+  "clips_verified": 35,
+  "fall_clips_flagged": 12,
+  "fall_clips": 15,
+  "exact_95pct_binomial_interval": [
+    0.5191,
+    0.9567
+  ],
+  "outcomes": {
+    "rapid_descent": 9,
+    "missed": 3,
+    "lost_after_descent": 3,
+    "quiet": 20
+  },
+  "missed_clips": [
+    "fall-04",
+    "fall-08",
+    "fall-30"
+  ],
+  "nonfall_seconds": 153.33,
+  "scope": "Replay of cached 6 Hz poses. No live camera, inference timing, push delivery or new independent data."
+}

@@ -1,0 +1,35 @@
+[Unit]
+Description=Fall review pilot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=fall-review
+Group=fall-review
+StateDirectory=fall-review
+StateDirectoryMode=0700
+EnvironmentFile=/etc/fall-review.env
+WorkingDirectory=/opt/fall-review
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=POSE_THREADS=1
+Environment=POSE_SIZE=wide
+Environment=RING_FAST_PROBE=1
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/opt/fall-review/venv/bin/uvicorn pilot:create_app --factory --host 127.0.0.1 --port 8181 --workers 1 --no-access-log --no-server-header
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true
+UMask=0077
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,153 @@
+{
+  "scope": [
+    "Synthetic horizontal landmarks using receiver timestamps only. No image inference, network or actual delivery.",
+    "Each start assumes an already horizontal person with ideal visible landmarks and measures the first flag in 30 seconds.",
+    "Whole trace counts include repeated flags after tracker resets for one person. Delivery may combine or suppress them.",
+    "Hidden condition removes all poses during the final second of each six-second cycle. Furniture polygons are synthetic."
+  ],
+  "input_sha256": "9e86443041bb549ebcf29063e66332e2941b59c1b46cf04f145e1dd3b2742771",
+  "detector_sha256": "44a87c4cb86252843db4413616bde1b29f6d846f90a7d01153602d44196cd3f3",
+  "live_worker_sha256": "bb2f2dd272297d13c7410695e7649eccd1612b98b5d4c3479c3980cb8d219422",
+  "cameras": [
+    {
+      "duration_ms": 300000,
+      "starts": 60,
+      "by_10s": 49,
+      "by_15s": 54,
+      "within_30s": 60,
+      "first_flag_p95_ms": 17893,
+      "first_flag_max_ms": 21037,
+      "floor_unmapped_ms": [
+        8215,
+        59287,
+        114059,
+        169060,
+        222643,
+        277279
+      ],
+      "floor_mapped_ms": [
+        8215,
+        59287,
+        114059,
+        169060,
+        222643,
+        277279
+      ],
+      "floor_hidden_1s_in_6_ms": [],
+      "bed_unmapped_ms": [
+        8215,
+        59287,
+        114059,
+        169060,
+        222643,
+        277279
+      ],
+      "bed_mapped_ms": []
+    },
+    {
+      "duration_ms": 300000,
+      "starts": 60,
+      "by_10s": 48,
+      "by_15s": 55,
+      "within_30s": 60,
+      "first_flag_p95_ms": 17266,
+      "first_flag_max_ms": 19359,
+      "floor_unmapped_ms": [
+        18184,
+        69687,
+        127516,
+        182625,
+        237609,
+        293058
+      ],
+      "floor_mapped_ms": [
+        18184,
+        69687,
+        127516,
+        182625,
+        237609,
+        293058
+      ],
+      "floor_hidden_1s_in_6_ms": [],
+      "bed_unmapped_ms": [
+        18184,
+        69687,
+        127516,
+        182625,
+        237609,
+        293058
+      ],
+      "bed_mapped_ms": []
+    },
+    {
+      "duration_ms": 300000,
+      "starts": 60,
+      "by_10s": 43,
+      "by_15s": 48,
+      "within_30s": 59,
+      "first_flag_p95_ms": 21290,
+      "first_flag_max_ms": 29307,
+      "floor_unmapped_ms": [
+        8283,
+        31733,
+        86540,
+        141490,
+        211557,
+        251532
+      ],
+      "floor_mapped_ms": [
+        8283,
+        31733,
+        86540,
+        141490,
+        211557,
+        251532
+      ],
+      "floor_hidden_1s_in_6_ms": [],
+      "bed_unmapped_ms": [
+        8283,
+        31733,
+        86540,
+        141490,
+        211557,
+        251532
+      ],
+      "bed_mapped_ms": []
+    },
+    {
+      "duration_ms": 300000,
+      "starts": 60,
+      "by_10s": 50,
+      "by_15s": 55,
+      "within_30s": 60,
+      "first_flag_p95_ms": 15813,
+      "first_flag_max_ms": 18502,
+      "floor_unmapped_ms": [
+        8206,
+        43252,
+        98733,
+        153063,
+        207266,
+        263157
+      ],
+      "floor_mapped_ms": [
+        8206,
+        43252,
+        98733,
+        153063,
+        207266,
+        263157
+      ],
+      "floor_hidden_1s_in_6_ms": [],
+      "bed_unmapped_ms": [
+        8206,
+        43252,
+        98733,
+        153063,
+        207266,
+        263157
+      ],
+      "bed_mapped_ms": []
+    }
+  ]
+}

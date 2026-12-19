@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ring recording replay</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152d38,#e8ecf1));--sub:color-mix(in srgb,var(--ink) 76%,transparent);--line:var(--border,color-mix(in srgb,var(--ink) 15%,transparent));--bad:var(--chart-3,light-dark(#aa5a13,#ffa451));--clear:var(--chart-2,light-dark(#147d6e,#5ecab0))}
+*{box-sizing:border-box}body,main{margin:0;padding:0;color:var(--ink);font:14px/1.4 var(--font-sans,system-ui,sans-serif)}h2{font-size:17px;letter-spacing:-.25px;margin:0}p{margin:5px 0;color:var(--sub);font-size:13px}
+.row{display:grid;align-items:center;grid-template-columns:minmax(110px,1fr) repeat(2,minmax(80px,1fr));gap:14px;border-top:1px solid var(--line);padding:12px 0}
+.head{color:var(--sub);font-size:12px;border:none;padding:10px 0 6px}
+.data{display:flex;align-items:center;gap:9px}.blocks{flex:1;max-width:120px;display:flex;gap:3px}i{height:14px;border-radius:3px;background:var(--bad);flex:1}.quiet i{background:var(--clear)}
+em{font:inherit;font-variant-numeric:tabular-nums;font-size:13px}strong{font-weight:650}
+@media(max-width:510px){.row{gap:8px;font-size:13px}.head{font-size:12px}.data{flex-wrap:wrap;gap:3px}.blocks{flex:0 0 100%;height:10px}i{height:10px}em{font-size:12px}}
+</style>
+<main>
+<h2>False alarms in two Ring recordings</h2>
+<p>Each block is one replay of the same clip with slightly different frame timing.</p>
+<div class="row head"><span>Detector settings</span><span>Bed · 62 sec</span><span>Chair · 37 sec</span></div>
+<div id="results"></div>
+<p>These are two known false alarms. Neither clip contains a confirmed fall.</p>
+</main>
+<script>
+const group=n=>'<div class="data '+(n?'':'quiet')+'"><span class="blocks" aria-hidden="true">'+'<i></i>'.repeat(4)+'</span><em>'+n+'/4 flagged</em></div>'
+document.querySelector('#results').innerHTML=[['Original',4,4],['Bed only',0,4],['<strong>Current</strong>',0,0]].map(([name,a,b])=>'<div class="row"><span>'+name+'</span>'+group(a)+group(b)+'</div>').join('')
+</script></html>

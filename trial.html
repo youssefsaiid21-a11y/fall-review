@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123936"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>Fall review · Alert test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f6f4;color:#153c35;font:17px/1.5 -apple-system,system-ui,sans-serif}main{max-width:480px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px 30px}header{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:650}h1{font-size:32px;letter-spacing:-1px;line-height:1.16;margin:30px 0 12px}h2{font-size:21px;margin:0 0 12px}section{background:white;border:1px solid #d3e4de;border-radius:20px;padding:22px;margin-top:24px}p{margin:8px 0 15px;color:#46675e}ol{padding-left:24px;margin:0}li{margin:14px 0}input,button{font:inherit;width:100%;padding:14px;border-radius:12px}input{border:1px solid #8cab9f;text-align:center;letter-spacing:4px;font-size:22px;margin:8px 0 14px}button{border:none;background:#116555;color:white;font-weight:650}button:disabled{opacity:.55}small{display:block;color:#537268;margin-top:20px}#error{color:#9c391c}label{font-size:15px;font-weight:600}
+</style>
+<main>
+<header><img width="36" height="36" src="/icon.svg" alt="">Fall review</header>
+<h1>Test your iPhone alerts</h1><p>This private test sends one sample notification. No cameras are connected.</p>
+<section id="install"><h2>Add the test to your Home Screen</h2>
+<ol><li>Open this page in <b>Safari</b> on your iPhone.</li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>. Leave <b>Open as Web App</b> on if shown.</li><li>Tap <b>Add</b> and open <b>Alert test</b> from your Home Screen.</li></ol></section>
+<section id="login" hidden><h2>Pair this iPhone</h2><form id="form"><label for="code">One-time code from your Mac</label><input id="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required><button>Pair iPhone</button></form></section>
+<section id="actions" hidden><h2 id="title"></h2><p aria-live="polite" id="message"></p><button id="enable" hidden>Enable notifications</button><button id="send" hidden>Send test in 8 seconds</button></section>
+<p id="error" role="alert"></p>
+<small>This test ends after 30 minutes or one minute after delivery is confirmed. Remove the test icon when finished. You’ll pair separately with the permanent service.</small>
+</main><script src="/trial.js"></script></html>

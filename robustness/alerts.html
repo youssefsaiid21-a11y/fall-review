@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram notifications for one event</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#142c30,#eef5f5));--sub:color-mix(in srgb,var(--ink) 76%,transparent);--track:color-mix(in srgb,var(--ink) 11%,transparent);--new:var(--chart-2,light-dark(#007566,#56d2ad));--urgent:var(--chart-3,light-dark(#93520b,#ffb36a));--old:color-mix(in srgb,var(--ink) 50%,transparent)}
+*{box-sizing:border-box}body,main{margin:0;padding:0;font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink)}h2{margin:0;font-size:17px;letter-spacing:-.25px}p{font-size:13px;margin:5px 0 12px;color:var(--sub)}p:last-child{margin:10px 0 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+select{border:1px solid var(--border,var(--old));border-radius:8px;font:inherit;font-size:12px;padding:5px;color:var(--ink);background-color:var(--secondary,transparent)}
+.row,.axis{display:grid;grid-template-columns:162px 1fr 28px;align-items:center;gap:14px}
+.row{padding:11px 0;border-bottom:1px solid var(--border,var(--track));font-size:13px}
+b{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.axis{font-size:11px;color:var(--sub);margin-top:5px}.axis span{display:flex;grid-column:2;justify-content:space-between}
+.marks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;height:16px}
+i{background:var(--track);border-radius:3px}
+i.on{background:var(--tone)}
+@media(max-width:490px){.row,.axis{grid-template-columns:116px 1fr 17px;gap:7px}.row{font-size:12px}.marks{gap:3px}.axis{font-size:10px}h2{font-size:16px}}
+</style>
+<main>
+<header><h2>One event over five minutes</h2><select id="ack" aria-label="Time of acknowledgment"><option value="10">No acknowledgment</option><option value="1">Checked after 15 seconds</option><option value="3">Checked after 75 seconds</option></select></header>
+<p>Each colored block is one scheduled Telegram message. This example assumes successful delivery on the first attempt.</p>
+<div id="plot" aria-live="polite"></div>
+<div class="axis"><span><span>Now</span><span>Every 30 s</span><span>4½ min</span></span></div>
+<p>A sudden drop or loss of tracking after a drop takes priority, even while a posture advisory is open.</p>
+</main>
+<script>
+const plot=document.querySelector('#plot'),ack=document.querySelector('#ack')
+function render(){
+ const n=Number(ack.value)
+ plot.innerHTML=[['Posture before',n,'old'],['Posture now',1,'new'],['Urgent drop now',n,'urgent']].map(([label,k,color])=>'<div class="row" style="--tone:var(--'+color+')"><span>'+label+'</span><div class="marks" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<i class="'+(i<k?'on':'')+'"></i>').join('')+'</div><b>'+k+'</b></div>').join('')
+}
+ack.onchange=render;render()
+</script></html>

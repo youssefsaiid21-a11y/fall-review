@@ -1,0 +1,452 @@
+{
+  "dataset": "URFD camera 0 RGB video",
+  "split": "dev",
+  "rate_hz": 6,
+  "summary": {
+    "tp": 15,
+    "fn": 0,
+    "fp": 0,
+    "tn": 20,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "no_pose_clips": 0,
+    "approx_nonfall_seconds": 144.83
+  },
+  "clips": [
+    {
+      "clip": "fall-01",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 3.667,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 32,
+      "frames_with_pose": 28,
+      "last_sample_s": 5.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-03",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 6.333,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 43,
+      "frames_with_pose": 43,
+      "last_sample_s": 7.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-05",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 3.5,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 31,
+      "frames_with_pose": 26,
+      "last_sample_s": 5.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-07",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 3.667,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 32,
+      "frames_with_pose": 30,
+      "last_sample_s": 5.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-09",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 4.833,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 37,
+      "frames_with_pose": 35,
+      "last_sample_s": 6.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-11",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 2.333,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 26,
+      "frames_with_pose": 26,
+      "last_sample_s": 4.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-13",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 2.667,
+          "track": 1,
+          "reason": "rapid_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 17,
+      "frames_with_pose": 17,
+      "last_sample_s": 2.66667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-15",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.667,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 15,
+      "frames_with_pose": 13,
+      "last_sample_s": 2.33333,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-17",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 2.667,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 19,
+      "frames_with_pose": 16,
+      "last_sample_s": 3.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-19",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.833,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 20,
+      "frames_with_pose": 12,
+      "last_sample_s": 3.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-21",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.667,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 11,
+      "frames_with_pose": 10,
+      "last_sample_s": 1.66667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-23",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 1.833,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 15,
+      "frames_with_pose": 13,
+      "last_sample_s": 2.33333,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-25",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 2.333,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 17,
+      "frames_with_pose": 14,
+      "last_sample_s": 2.66667,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-27",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 2.667,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 19,
+      "frames_with_pose": 16,
+      "last_sample_s": 3.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "fall-29",
+      "fall": true,
+      "events": [
+        {
+          "time_s": 2.5,
+          "track": 1,
+          "reason": "lost_after_descent",
+          "zone": "uncalibrated",
+          "action": "review"
+        }
+      ],
+      "frames": 20,
+      "frames_with_pose": 15,
+      "last_sample_s": 3.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-01",
+      "fall": false,
+      "events": [],
+      "frames": 30,
+      "frames_with_pose": 29,
+      "last_sample_s": 4.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-03",
+      "fall": false,
+      "events": [],
+      "frames": 36,
+      "frames_with_pose": 36,
+      "last_sample_s": 5.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-05",
+      "fall": false,
+      "events": [],
+      "frames": 36,
+      "frames_with_pose": 36,
+      "last_sample_s": 5.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-07",
+      "fall": false,
+      "events": [],
+      "frames": 36,
+      "frames_with_pose": 36,
+      "last_sample_s": 5.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-09",
+      "fall": false,
+      "events": [],
+      "frames": 30,
+      "frames_with_pose": 30,
+      "last_sample_s": 4.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-11",
+      "fall": false,
+      "events": [],
+      "frames": 60,
+      "frames_with_pose": 58,
+      "last_sample_s": 9.83333,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-13",
+      "fall": false,
+      "events": [],
+      "frames": 53,
+      "frames_with_pose": 42,
+      "last_sample_s": 8.66667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-15",
+      "fall": false,
+      "events": [],
+      "frames": 55,
+      "frames_with_pose": 38,
+      "last_sample_s": 9.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-17",
+      "fall": false,
+      "events": [],
+      "frames": 46,
+      "frames_with_pose": 38,
+      "last_sample_s": 7.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-19",
+      "fall": false,
+      "events": [],
+      "frames": 50,
+      "frames_with_pose": 33,
+      "last_sample_s": 8.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-21",
+      "fall": false,
+      "events": [],
+      "frames": 56,
+      "frames_with_pose": 32,
+      "last_sample_s": 9.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-23",
+      "fall": false,
+      "events": [],
+      "frames": 44,
+      "frames_with_pose": 27,
+      "last_sample_s": 7.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-25",
+      "fall": false,
+      "events": [],
+      "frames": 22,
+      "frames_with_pose": 22,
+      "last_sample_s": 3.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-27",
+      "fall": false,
+      "events": [],
+      "frames": 20,
+      "frames_with_pose": 20,
+      "last_sample_s": 3.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-29",
+      "fall": false,
+      "events": [],
+      "frames": 25,
+      "frames_with_pose": 25,
+      "last_sample_s": 4.0,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-31",
+      "fall": false,
+      "events": [],
+      "frames": 50,
+      "frames_with_pose": 46,
+      "last_sample_s": 8.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-33",
+      "fall": false,
+      "events": [],
+      "frames": 40,
+      "frames_with_pose": 34,
+      "last_sample_s": 6.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-35",
+      "fall": false,
+      "events": [],
+      "frames": 56,
+      "frames_with_pose": 42,
+      "last_sample_s": 9.16667,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-37",
+      "fall": false,
+      "events": [],
+      "frames": 70,
+      "frames_with_pose": 62,
+      "last_sample_s": 11.5,
+      "status": "review_only"
+    },
+    {
+      "clip": "adl-39",
+      "fall": false,
+      "events": [],
+      "frames": 54,
+      "frames_with_pose": 45,
+      "last_sample_s": 8.83333,
+      "status": "review_only"
+    }
+  ]
+}

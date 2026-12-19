@@ -1,0 +1,11 @@
+-r requirements.txt
+av==19.1.0
+certifi==2026.11.20
+cryptography==51.0.1
+fastapi==0.168.3
+httpx==0.29.0
+pywebpush==2.5.0
+uvicorn==0.58.0
+
+phonenumberslite==9.0.45
+twilio==9.14.1
