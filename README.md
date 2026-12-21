@@ -1,13 +1,12 @@
 # Fall Review
 
-I built this because my family wanted a heads-up if someone fell at home. The hard part turned out to be telling a fall from someone sitting down, picking something up, or making the bed.
+My family wanted a heads up if someone fell at home. We already had Ring cameras, so I wanted to see how far I could get with those and a CPU.
 
-- It works with existing Ring cameras. The pilot runs on a CPU.
-- YOLO estimates where people are in each frame. Python tracks how they move and decides when to flag a clip.
-- You can mark beds, chairs and visible floor areas for each camera.
-- Download [demo.html](demo.html) and open it locally to see a simulated alert.
-- Telegram can send an alert with a button to say you're checking. Phone calls are optional and off by default.
-- Anyone in view can trigger an alert. The system can miss falls, especially behind furniture or when a stream cuts out. We still check in with each other.
+Someone sitting down quickly can look a lot like a fall. So can bending over to make the bed. I use YOLO to find people in each frame, then track how they move in Python. You can mark the beds, chairs and visible floor for each camera too.
+
+[Download the demo](demo.html) and open it locally to see a simulated alert. On Telegram you can tap a button to let everyone know you're checking. Calls are optional and off by default.
+
+Anyone in view can trigger an alert. It can also miss a fall if furniture blocks the camera or the stream cuts out, we still check in with each other.
 
 ## Try it with a recording
 
